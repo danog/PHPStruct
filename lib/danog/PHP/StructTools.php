@@ -15,6 +15,21 @@ namespace danog\PHP;
 // Working class
 class StructTools
 {
+    private array $MODIFIERS;
+    private array $FORMATS;
+    private array $NATIVE_FORMATS;
+    private array $SIZE;
+    private array $NATIVE_SIZE;
+    private array $TYPE;
+    private array $NATIVE_TYPE;
+    private array $ENDIANNESS_TABLE;
+    private array $LITTLE_ENDIAN_TABLE;
+    private array $BIG_ENDIAN_TABLE;
+    private array $NATIVE_ENDIAN_TABLE;
+    
+    private bool $BIG_ENDIAN;
+    private bool $IS64BIT;
+
     /**
      * Constructor.
      *
@@ -626,7 +641,7 @@ class StructTools
      *
      * @param	$format Format string to pad
      *
-     * @return Padded format string
+     * @return string format string
      **/
     public function padformat($format)
     {
@@ -676,7 +691,7 @@ class StructTools
      * @param	$number		Decimal number to turn into binary
      * @param	$length		Length to reach through padding
      *
-     * @return binary version of the given number
+     * @return string version of the given number
      **/
     public function decbin($number, $length)
     {
@@ -714,7 +729,7 @@ class StructTools
      * @param	$binary		binary number to turn into decimal
      * @param	$unsigned	if set to false will interpret binary string as signed
      *
-     * @return decimal version of the given number
+     * @return int version of the given number
      **/
     public function bindec($binary, $unsigned = true)
     {
